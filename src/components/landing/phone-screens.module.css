@@ -73,8 +73,8 @@
 .ps :global(.who small svg) { width: 8px; height: 10px; }
 .ps :global(.bd > p:not(.who)) { margin-top: 1px; color: #2C3138; text-wrap: pretty; }
 /* soft floating badge under the draft: pencil well + label; informational, not a button */
-.ps :global(.tagY) { box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; width: fit-content; max-width: 100%; height: 24px; margin-top: 8px; padding: 2px 9px 2px 2px; border: 1px solid #E8DDC3; border-radius: 999px; background: #FFFCF5; box-shadow: 0 2px 4px rgba(169, 140, 83, 0.17); color: #78602E; font-size: 10.5px; font-weight: 500; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
-.ps :global(.tagIcon) { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #F6E9CE; }
+.ps :global(.tagY) { box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; width: fit-content; max-width: 100%; height: 24px; margin-top: 8px; padding: 2px 9px 2px 7px; border: 1px solid #E8DDC3; border-radius: 999px; background: #FFFCF5; box-shadow: 0 2px 4px rgba(169, 140, 83, 0.17); color: #78602E; font-size: 10.5px; font-weight: 500; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.ps :global(.tagIcon) { flex: none; display: grid; place-items: center; } /* icon only, no tinted circle behind it */
 
 /* the status chip and the deal status: stacked states that change in place, one shown at a time */
 .ps :global(.chip) { display: inline-grid; align-self: center; font-size: 11px; font-weight: 600; }
@@ -85,18 +85,18 @@
 .ps :global(.d svg) { flex: none; }
 .ps :global(.chip .d b), .ps :global(.st .d b) { display: inline; color: #38724B; font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1; }
 /* the same badge at the old chip's size inside the deal card, so it keeps its place beside the amount */
-.ps :global(.val .st .d) { height: auto; gap: 4px; padding: 2px 8px 2px 2px; font-size: 10.5px; box-shadow: 0 2px 5px rgba(102, 134, 106, 0.16); }
+.ps :global(.val .st .d) { height: auto; gap: 4px; padding: 2px 8px 2px 5px; font-size: 10.5px; box-shadow: 0 2px 5px rgba(102, 134, 106, 0.16); }
 .ps :global(.val .st .d b) { font-size: 10.5px; }
 .ps :global(.val .st .d .sep) { width: 2.5px; height: 2.5px; }
 /* the top bar's badges at the old chip's size too */
-.ps :global(.bar .chip .d.ok) { height: auto; gap: 5px; padding: 3px 10px 3px 3px; font-size: 11px; box-shadow: 0 2px 5px rgba(102, 134, 106, 0.16); }
+.ps :global(.bar .chip .d.ok) { height: auto; gap: 5px; padding: 3px 10px 3px 7px; font-size: 11px; box-shadow: 0 2px 5px rgba(102, 134, 106, 0.16); }
 .ps :global(.bar .chip .d.ok b) { font-size: 11px; }
 .ps :global(.bar .chip .d.ok .sep) { width: 2.5px; height: 2.5px; }
 .ps :global(.d .sep) { flex: none; width: 3px; height: 3px; border-radius: 50%; background: #A5B39C; }
 .ps :global(.d .dt) { color: #71806D; font-weight: 500; }
 /* soft floating approval badge (waiting on you): clock well + label; a status, not a button */
-.ps :global(.bar .chip .d.wait) { box-sizing: border-box; width: fit-content; height: 24px; gap: 4px; padding: 2px 7px 2px 3px; border: 1px solid #EADBC6; border-radius: 999px; background: #FFFCF7; box-shadow: 0 2px 4px rgba(171, 128, 80, 0.16); color: #986027; font-size: 11px; font-weight: 500; line-height: 1; cursor: default; }
-.ps :global(.clkWell) { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #F9E8D4; }
+.ps :global(.bar .chip .d.wait) { box-sizing: border-box; width: fit-content; height: 24px; gap: 4px; padding: 2px 7px 2px 6px; border: 1px solid #EADBC6; border-radius: 999px; background: #FFFCF7; box-shadow: 0 2px 4px rgba(171, 128, 80, 0.16); color: #986027; font-size: 11px; font-weight: 500; line-height: 1; cursor: default; }
+.ps :global(.clkWell) { flex: none; display: grid; place-items: center; } /* icon only, no tinted circle behind it */
 .ps :global(.clkWell svg) { display: block; }
 .ps :global(.chip .dot) { width: 7px; height: 7px; border-radius: 50%; background: #F47721; }
 .ps :global(.w), .ps :global(.was) { visibility: hidden; }
@@ -128,10 +128,8 @@
 .ps :global(.mo b) { font-size: 13.5px; font-weight: 650; color: #18212B; }
 .ps :global(.st) { display: inline-grid; justify-items: end; }
 .ps :global(.st > span) { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 650; white-space: nowrap; }
-/* soft floating calendar badge (due dates), trimmed (2px gaps, 10.5px text) to sit beside the amount: calendar well, "Due", a dot, the date quieter; a status, not a button */
-.ps :global(.val .st .due), .ps :global(.val .st .was) { box-sizing: border-box; width: fit-content; height: 24px; gap: 2px; padding: 2px 4px 2px 2px; border: 1px solid #EADBC6; border-radius: 999px; background: #FFFCF7; box-shadow: 0 2px 4px rgba(171, 128, 80, 0.16); font-size: 10.5px; line-height: 1; cursor: default; }
-.ps :global(.val .st .calWell) { flex: none; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #F9E8D4; }
-.ps :global(.val .st .calWell svg) { display: block; }
+/* soft floating due-date badge (no icon), compact to sit beside the amount: calendar well, "Due", a dot, the date quieter; a status, not a button */
+.ps :global(.val .st .due), .ps :global(.val .st .was) { box-sizing: border-box; width: fit-content; height: 24px; gap: 3px; padding: 2px 8px; border: 1px solid #EADBC6; border-radius: 999px; background: #FFFCF7; box-shadow: 0 2px 4px rgba(171, 128, 80, 0.16); font-size: 10.5px; line-height: 1; cursor: default; }
 .ps :global(.val .st .due b), .ps :global(.val .st .was b) { display: inline; color: #986027; font-size: 10.5px; font-weight: 600; letter-spacing: 0; line-height: 1; }
 .ps :global(.val .st .due .sep), .ps :global(.val .st .was .sep) { flex: none; width: 2.4px; height: 2.4px; border-radius: 50%; background: #C6AC8F; }
 .ps :global(.val .st .due .dt), .ps :global(.val .st .was .dt) { color: #8C7965; font-weight: 400; }

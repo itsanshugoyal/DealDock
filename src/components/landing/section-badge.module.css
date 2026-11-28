@@ -8,7 +8,7 @@
   max-width: 100%;
   height: 35px;
   margin-bottom: 16px;
-  padding: 4px 14px 4px 5px;
+  padding: 4px 14px 4px 11px;
   border: 1px solid #E9DDD0;
   border-radius: 999px;
   background: #FFFCF7;
@@ -26,11 +26,7 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #F3E7D7;
-}
+} /* icon only, no tinted circle behind it */
 
 .icon svg { display: block; width: 17px; height: 17px; }
 

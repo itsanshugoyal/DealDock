@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import b from "./section-badge.module.css";
 
 /**
- * A static eyebrow above a section heading: a soft, slightly raised pill with a round icon well.
+ * A static eyebrow above a section heading: a soft, slightly raised pill with an icon and a label.
  * Not interactive. The label is the text; the icon is decoration.
  */
 export function SectionBadge({ icon, children }: { icon: ReactNode; children: ReactNode }) {
