@@ -69,6 +69,12 @@ export function MarketingDocument({ title, crumbs, lede, meta, aside, band, sect
                 <ol>{contents.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol>
               </nav>
             )}
+            {toc && (
+              <details className={styles.tocMobile}>
+                <summary>On this page</summary>
+                <ol>{contents.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol>
+              </details>
+            )}
             <div className={styles.prose}>
               {children}
               {sections.map(section => (
