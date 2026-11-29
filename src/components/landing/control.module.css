@@ -65,7 +65,7 @@
 /* list: how each account connects, one row lit at a time (Replit's Free / Power / Max list) */
 .list { background: #F4F1EC; }
 .rows { position: relative; display: grid; margin: auto -30px 0 0; padding-top: 22px; }
-.rows li { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 30px 0 14px; color: rgba(20, 32, 44, 0.3); font-size: 23px; font-weight: 520; letter-spacing: -0.03em; }
+.rows li { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 30px 0 14px; color: rgba(20, 32, 44, 0.66); font-size: 23px; font-weight: 520; letter-spacing: -0.03em; }
 .rowLogo { flex: none; width: 22px; height: 22px; }
 .rows li em { margin-left: auto; font-size: 12px; font-style: normal; font-weight: 650; letter-spacing: 0; opacity: 0.85; }
 .rows li::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 13px 0 0 13px; background: linear-gradient(90deg, #FF7A1A, #F05A0E); box-shadow: 0 14px 26px -14px rgba(240, 90, 14, 0.7); opacity: 0; transform: translateX(14px); }
@@ -102,7 +102,7 @@
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes shine { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
 /* one row lit for a third of the 7.5s loop; text and highlight share the keyframe times */
-@keyframes rowOn { 0% { color: rgba(20, 32, 44, 0.3); } 4%, 30% { color: #fff; } 34%, 100% { color: rgba(20, 32, 44, 0.3); } }
+@keyframes rowOn { 0% { color: rgba(20, 32, 44, 0.66); } 4%, 30% { color: #fff; } 34%, 100% { color: rgba(20, 32, 44, 0.66); } }
 @keyframes barOn { 0% { opacity: 0; transform: translateX(14px); } 4%, 30% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: translateX(-6px); } }
 @keyframes drift { to { transform: translateX(-12%); } }
 
@@ -118,5 +118,8 @@
   .heroArt img { width: 190px; }
   .heroChip { top: 18px; right: auto; left: 26px; }
   .tile { min-height: 380px; padding: 28px 26px; }
-  .rows { margin-right: -26px; }
+  /* phones: the lit row stays inside the card instead of running into its edge */
+  .rows { margin-right: 0; }
+  .rows li { padding-right: 14px; }
+  .rows li::before { border-radius: 13px; }
 }

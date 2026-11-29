@@ -60,7 +60,7 @@ export type Creator = {
 };
 
 export type LandingContent = {
-  hero: { sub: string; note: string; examples: HeroExample[] };
+  hero: { sub: string; /** the phone version of sub: two lines, so the product shows on the first screen */ subShort: string; note: string; examples: HeroExample[] };
   catches: Catch[];
   story: Story;
   creators: Creator[];

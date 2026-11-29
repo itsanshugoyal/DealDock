@@ -6,6 +6,7 @@ import { face, type LandingContent } from "./types";
 export const LANDING_IN: LandingContent = {
   hero: {
     sub: "Docky finds buying intent hidden in your Instagram DMs and Gmail, prioritises valuable leads, and drafts replies in your voice, in English or Hinglish. Track every deal from the first conversation to payment. You stay in control. Nothing sends without your approval.",
+    subShort: "Docky finds the brand deals and paying clients in your Instagram DMs and Gmail, and drafts replies you approve, in English or Hinglish.",
     note: "30 days free · No card needed · You approve every reply",
     examples: [
       { label: "brand", from: "Glowkind Skincare", src: "Message request · 11:48 PM", text: "Hi Aditi! Could you share your commercials for 1 Reel + 3 Stories? Usage would be 30 days.",
@@ -26,7 +27,7 @@ export const LANDING_IN: LandingContent = {
       worthLabel: "Could be worth", worth: "₹1.2L–₹2.5L", window: "16h left to reply",
       checks: [["1 Reel + 3 Stories", "ok"], ["30 days usage on their handles", "ok"], ["Posting dates", "miss", "your reply asks"]],
       draft: "Hi Riya! Thank you so much 🙏 Vitamin C has been a staple in my routine all winter. 1 Reel + 3 Stories with 30 days usage would be ₹1,80,000. When are you planning to go live?" },
-    { label: "coaching", name: "Ananya Mehta", ini: "AM", av: "#C9774F", app: "ig", sub: "Instagram · Follows you · 1.2K followers",
+    { label: "coaching", name: "Ananya Mehta", ini: "AM", av: "#AD5F39", app: "ig", sub: "Instagram · Follows you · 1.2K followers",
       when: "Mon 10:02 PM", short: "Mon", value: "₹18,000", snippet: "is the 12-week program open for January?",
       text: "hi! is the 12-week program open for the January batch? fees kitni hai?",
       worthLabel: "Your price", worth: "₹18,000", window: "20h left to reply",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { APPLICATION_EMAIL } from "./application.mjs";
+import { MobileMenu } from "./mobile-menu";
 import styles from "./site.module.css";
 
 // shortcut: no registered entity yet, so the footer shows the product name; add the legal name and address before launch.
@@ -21,10 +22,11 @@ export function SiteHeader({ home = "/", onPage = false }: { home?: "/" | "/in";
         <Link href={home} className={styles.brand} aria-label="DealDock home"><BrandMark className={styles.brandMark} /><span translate="no">DealDock</span></Link>
         <nav aria-label="Main" className={styles.nav}>
           <a href={base + "#how-it-works"} className={styles.navLink}>How it works</a>
-          <a href={base + "#pricing"} className={styles.navLink} data-keep="">Pricing</a>
+          <a href={base + "#pricing"} className={styles.navLink}>Pricing</a>
           <a href={base + "#faq"} className={styles.navLink}>FAQ</a>
           <Link href="/blog" className={styles.navLink}>Guides</Link>
           <a href={base + "#apply"} className={styles.navCta} data-marketing-cta="navigation">Apply<ArrowRight size={15} weight="bold" aria-hidden="true" /></a>
+          <MobileMenu links={[["How it works", base + "#how-it-works"], ["Pricing", base + "#pricing"], ["FAQ", base + "#faq"], ["Security", "/security"], ["Guides", "/blog"], ["Free tools", "/tools"], ["About", "/about"], ["Contact", "/contact"]]} />
         </nav>
       </div>
     </header>

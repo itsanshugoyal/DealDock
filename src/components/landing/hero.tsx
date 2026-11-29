@@ -99,7 +99,7 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
       <div className={`${s.wrap} ${s.heroGrid}`}>
         <div className={s.heroCopy}>
           <h1 id="hero-heading" className={s.heroTitle}>Never miss a DM <span>that could pay&nbsp;you.</span></h1>
-          <p className={s.heroSub}>{hero.sub}</p>
+          <p className={s.heroSub}><span className={s.subLong}>{hero.sub}</span><span className={s.subShort}>{hero.subShort}</span></p>
 
           <form className={s.prompt} onSubmit={submit} noValidate data-marketing-cta="hero_handle" data-state={field}>
             <label htmlFor="hero-handle" className={s.promptField}>

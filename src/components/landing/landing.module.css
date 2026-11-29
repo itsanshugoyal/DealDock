@@ -5,7 +5,7 @@
    Product views are drawn at real proportions: the story phone uses iPhone points, scaled with --s. */
 /* tokens: site/site.module.css (.page); .landing only scopes the rules below */
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
-.section { padding-block: clamp(88px, 10vw, 140px); }
+.section { padding-block: clamp(64px, 10vw, 140px); }
 .alt { background: var(--surface); }
 .head { max-width: 720px; }
 .h2 { font-family: var(--font-instrument-serif), Georgia, serif; font-size: clamp(2.7rem, 1.5rem + 3.2vw, 4.4rem); font-weight: 400; letter-spacing: -0.022em; line-height: 1; text-wrap: balance; }
@@ -47,6 +47,7 @@
 .heroCopy { min-width: 0; }
 .heroTitle { color: var(--ink); font-family: var(--font-instrument-serif), Georgia, serif; font-size: clamp(3.4rem, 1.5rem + 4.4vw, 6rem); font-weight: 400; letter-spacing: -0.03em; line-height: 0.96; text-wrap: balance; }
 .heroTitle span { display: block; padding-bottom: 0.06em; background: linear-gradient(92deg, #D4520A 0%, #FF7A1A 48%, #FFA24A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.subShort { display: none; }
 .heroSub { max-width: 31em; margin-top: 24px; color: var(--ink-2); font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.55; }
 .prompt { display: flex; align-items: center; gap: 8px; max-width: 580px; margin-top: 34px; padding: 7px; border: 1.5px solid transparent; border-radius: 24px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(115deg, #FFBE85, #FFE6CC 45%, #EDE6DA) border-box; box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 26px 50px -30px rgba(120, 60, 10, 0.5); transition: box-shadow 0.25s; }
 /* step two of the hero: the application opens in place (compact PilotApplication) */
@@ -218,7 +219,7 @@
 @keyframes slideIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 
 /* ---------------- story (dark) ---------------- */
-.storySection { padding-top: clamp(88px, 10vw, 140px); background: var(--night); color: var(--on-night); }
+.storySection { padding-top: clamp(64px, 10vw, 140px); background: var(--night); color: var(--on-night); }
 .storySection .h2 { color: #fff; }
 .storySection .lede { color: var(--on-night-2); }
 .storySection :focus-visible { outline-color: var(--accent); }
@@ -271,7 +272,7 @@
 .co b { display: block; font-size: 14.5px; font-weight: 650; }
 .co small { display: block; margin-top: 2px; color: var(--ink-2); font-size: 12px; line-height: 1.4; }
 .coIcon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; }
-.storySection > .wrap:last-child { padding-bottom: clamp(88px, 10vw, 140px); }
+.storySection > .wrap:last-child { padding-bottom: clamp(64px, 10vw, 140px); }
 
 @keyframes progress { to { width: 100%; } }
 
@@ -298,6 +299,7 @@
 .planList { display: grid; gap: 10px; margin-top: 12px; }
 .planList li { display: flex; gap: 9px; color: var(--ink-2); font-size: 14.5px; line-height: 1.4; }
 .planList svg { flex: none; margin-top: 3px; color: var(--accent); }
+.planFold { display: none; }
 /* pricing micro-interactions: a card lifts and a soft light follows the pointer (--mx/--my, set in motion.tsx);
    its people spread out; the featured plan has a slow light running round its edge; features arrive one by one */
 .planCard::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 122, 26, 0.09), transparent 70%); opacity: 0; transition: opacity 0.35s; pointer-events: none; }
@@ -420,6 +422,27 @@
   .priceStrip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
   .priceStrip li, .priceStrip li + li { padding: 0; border: 0; font-size: 14px; }
   .chipRow { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 0 14px 4px; scrollbar-width: none; }
+  /* the label picker sits above the demo it changes */
+  .canvas { display: flex; flex-direction: column; padding-top: 18px; }
+  .chipRow { order: -1; margin-top: 0; margin-bottom: 14px; }
+  /* thread header: avatar, name and label on one row, the source under them at full width */
+  .ibHead { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "av name kind" "av sub sub"; gap: 2px 10px; height: auto; min-height: 58px; padding: 10px 16px; }
+  .ibHead > span:nth-child(2) { display: contents; }
+  .ibHead .ibAv { grid-area: av; }
+  .ibHead b { grid-area: name; display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ibHead b svg { display: inline-block; vertical-align: -2px; margin-left: 4px; }
+  .ibHead small { grid-area: sub; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ibKind { grid-area: kind; margin-left: 0; }
+  /* pricing: plans after the first fold their list behind "See what's included" */
+  .planCard [data-fold] { display: none; }
+  .planFold { display: block; margin-top: 18px; border-top: 1px solid var(--line); }
+  .planCard[data-featured] .planFold { border-top-color: rgba(255, 255, 255, 0.1); }
+  .planFold summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; }
+  .planFold summary::-webkit-details-marker { display: none; }
+  .planFold summary::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .planFold[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .planFold .planIncludes { margin-top: 0; padding-top: 4px; border-top: 0; }
+  .planFold .planList { padding-bottom: 4px; }
   .typeChip { flex: none; }
   .faqList details p { padding-right: 0; }
   .ctaSide { justify-items: start; }
@@ -428,9 +451,15 @@
   .prompt { flex-wrap: wrap; border-radius: 22px; }
   .promptField { flex-basis: 100%; padding: 0 8px; }
   .prompt .btnPrimary { width: 100%; }
-  .cast { display: flex; flex-direction: column; align-items: center; gap: 20px; height: auto; }
+  /* phones: two lines of copy, so the message card starts on the first screen; Docky stands small under its corner */
+  .subLong { display: none; }
+  .subShort { display: inline; }
+  .heroSub { margin-top: 18px; }
+  .prompt { margin-top: 26px; }
+  .heroNote { margin-top: 20px; }
+  .cast { display: flex; flex-direction: column; align-items: flex-end; height: auto; }
   .msgSlot { position: relative; order: -1; width: 100%; min-height: 196px; }
-  .cast .castDocky { position: relative; right: 0; bottom: 0; width: min(264px, 76%); }
+  .cast .castDocky { position: relative; right: 0; bottom: 0; width: min(176px, 46%); margin: -30px 6px 0 0; }
   .msgSlot { top: 0; left: 0; }
   .ambient { display: none; }
   .btnPrimary, .btnLight { justify-content: space-between; }

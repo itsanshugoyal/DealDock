@@ -4,6 +4,7 @@ import { photo, type LandingContent } from "./types";
 export const LANDING_GLOBAL: LandingContent = {
   hero: {
     sub: "Docky finds buying intent hidden in your Instagram DMs and Gmail, prioritizes valuable leads, and drafts replies in your voice. Track every deal from the first conversation to payment. You stay in control. Nothing sends without your approval.",
+    subShort: "Docky finds the brand deals and paying clients in your Instagram DMs and Gmail, and drafts replies you approve.",
     note: "30 days free · No card needed · You approve every reply",
     examples: [
       { label: "brand", from: "Glowkind Skincare", src: "Message request · 11:48 PM", text: "Hi Maya! What’s your rate for 1 Reel + 3 Stories? Usage would be 30 days.",
@@ -24,7 +25,7 @@ export const LANDING_GLOBAL: LandingContent = {
       worthLabel: "Could be worth", worth: "$2.5K–$5K", window: "16h left to reply",
       checks: [["1 Reel + 3 Stories", "ok"], ["30 days organic usage", "ok"], ["Posting dates", "miss", "your reply asks"]],
       draft: "Hi Mia! Thank you, I've honestly been living in vitamin C serums all winter lol. 1 Reel + 3 Stories with 30 days organic would be $3,800. When are you hoping to go live?" },
-    { label: "coaching", name: "Dani Brooks", ini: "DB", av: "#C9774F", app: "ig", sub: "Instagram · Follows you · 1.2K followers",
+    { label: "coaching", name: "Dani Brooks", ini: "DB", av: "#AD5F39", app: "ig", sub: "Instagram · Follows you · 1.2K followers",
       when: "Mon 10:02 PM", short: "Mon", value: "$1,200", snippet: "is your 12-week program still open for January?",
       text: "hey! is your 12-week program still open for January? how much is it?",
       worthLabel: "Your price", worth: "$1,200", window: "20h left to reply",
