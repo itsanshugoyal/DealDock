@@ -10,11 +10,11 @@ import { GmailLogo as Gmail, IgLogo as Ig } from "./app-logos";
 import type { LandingContent } from "./content";
 import s from "./landing.module.css";
 
-type Phase = "in" | "think" | "done" | "out";
+type Phase = "hello" | "in" | "think" | "done" | "out";
 type Field = "idle" | "focus" | "typing" | "valid" | "error";
 
 // How long each step of the message loop lasts, in ms.
-const NEXT: Record<Phase, number> = { in: 1100, think: 1400, done: 3600, out: 500 };
+const NEXT: Record<Phase, number> = { hello: 1500, in: 1100, think: 1400, done: 3600, out: 500 };
 // Two faint messages behind the card, one per inbox Docky reads. Neither is worth money, so he leaves them.
 const AMBIENT = [
   { app: "ig", from: "lena.k", meta: "Instagram · 2m", text: "can you do a lighting Q&A?" },
@@ -33,9 +33,10 @@ const initials = (name: string) => name.replace(/[^A-Za-z ]/g, " ").trim().split
 export function Hero({ hero }: { hero: LandingContent["hero"] }) {
   const { examples } = hero;
   const [index, setIndex] = useState(0);
-  // The first message is already in the card when the page loads (it is the largest thing in the hero, so it
-  // must paint at once for LCP); Docky waves hello while he reads it. Later ones drift in and get caught.
-  const [phase, setPhase] = useState<Phase>("think");
+  // The first message is in the card when the page loads (it is the largest thing in the hero, so it must paint at
+  // once for LCP: it arrives with a transform-only pop, never from opacity 0). Docky waves hello first, then reads it.
+  // Later ones drift in and get caught.
+  const [phase, setPhase] = useState<Phase>("hello");
   const [intro, setIntro] = useState(true);
   const [onScreen, setOnScreen] = useState(true);
   const [field, setField] = useState<Field>("idle");
@@ -50,7 +51,7 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
   useEffect(() => {
     if (phase === "done" && (!onScreen || typing)) return;
     const t = setTimeout(() => {
-      if (phase === "in") setPhase("think");
+      if (phase === "hello" || phase === "in") setPhase("think");
       else if (phase === "think") setPhase("done");
       else if (phase === "done") setPhase("out");
       else {
@@ -58,9 +59,9 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
         setIndex(i => (i + 1) % examples.length);
         setPhase("in");
       }
-    }, NEXT[phase] + (intro && phase === "think" ? 1000 : 0)); // a beat longer on the first card, for the wave
+    }, NEXT[phase]);
     return () => clearTimeout(t);
-  }, [phase, onScreen, typing, examples, intro]);
+  }, [phase, onScreen, typing, examples]);
 
   useEffect(() => {
     const el = cast.current;
@@ -72,10 +73,10 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
 
   // Docky watches the input while you type (further right as the handle grows), else the message he's reading.
   const look: [number, number] | null = typing ? [-1 + Math.min(value.length, 24) / 40, 0]
-    : phase === "in" || phase === "think" ? [-0.8, 0.6] : phase === "done" ? [-0.7, 0.45] : null;
+    : phase === "hello" ? null : phase === "in" || phase === "think" ? [-0.8, 0.6] : phase === "done" ? [-0.7, 0.45] : null;
 
   const mood: DockyMood = cheer ? "celebrating" : field === "valid" ? "laughing" : field === "error" ? "focused" : typing ? "curious"
-    : phase === "in" ? "curious" : phase === "think" ? "thinking"
+    : phase === "hello" ? "happy" : phase === "in" ? "curious" : phase === "think" ? "thinking"
     : phase === "done" ? "excited" : "happy";
 
   function change(v: string) {
@@ -86,7 +87,7 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const handle = clean(value);
-    if (!HANDLE.test(handle)) { setField("error"); return; }
+    if (!HANDLE.test(handle)) { document.getElementById("hero-handle")?.focus(); setField("error"); return; } // focus first: its onFocus would reset the state
     // the apply sheet opens with the handle carried over; Docky cheers behind it
     setValue(handle);
     setCheer(true);
@@ -120,7 +121,7 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
         </div>
 
         <figure ref={cast} className={s.cast} aria-label="Example with made-up messages: new messages drift past Docky, he catches the ones that could pay, estimates what each is worth and drafts a reply.">
-          <Docky mood={mood} wave={(intro && phase === "think") || cheer} look={look} className={s.castDocky} />
+          <Docky mood={mood} wave={phase === "hello" || cheer} look={look} className={s.castDocky} />
           <div className={s.ambient} data-dim={phase !== "in" || undefined} aria-hidden="true">
             {AMBIENT.map((m, i) => (
               <span key={m.app} className={s.bubble} data-app={m.app} style={{ "--i": i } as CSSProperties}>

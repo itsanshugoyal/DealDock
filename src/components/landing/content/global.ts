@@ -49,7 +49,7 @@ export const LANDING_GLOBAL: LandingContent = {
       worthLabel: "Possible scam", worth: "Don't pay", window: "Moved to Possible scams",
       checks: [["Asks you to pay $49 to join", "bad"], ["Shortened link to an outside site", "bad"], ["Account is a week old", "bad"]],
       quiet: "No reply drafted. You can still open it any time." },
-    { label: "fan", name: "sara.k", ini: "SK", av: "#9A958E", app: "ig", sub: "Instagram · Follows you", row: "27 fan messages",
+    { label: "fan", name: "sara.k", ini: "SK", av: "#77716A", app: "ig", sub: "Instagram · Follows you", row: "27 fan messages",
       when: "Tue 11:58 PM", short: "This week", value: "27", snippet: "omg your last reel 😍 where is the top from??",
       text: "omg your last reel 😍😍 where is the top from??",
       worthLabel: "Fan message", worth: "No reply needed", window: "Moved to Fans",

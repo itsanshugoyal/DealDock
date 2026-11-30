@@ -1,10 +1,12 @@
 // The two inboxes DealDock reads, as small app logos (hero bubbles, the inbox section's rows and chats).
+// The Instagram glyph is an image, not inline SVG: a gradient referenced by id breaks when the first copy on the page is
+// hidden (display: none), and every logo then renders without its colours.
+const IG_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="g" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FD5"/><stop offset=".5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#g)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>`;
+const IG_SRC = "data:image/svg+xml," + encodeURIComponent(IG_SVG);
+
 export const IgLogo = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-    <defs><radialGradient id="app-ig" cx="30%" cy="107%" r="150%"><stop offset="0" stopColor="#FD5" /><stop offset=".5" stopColor="#FF543E" /><stop offset="1" stopColor="#C837AB" /></radialGradient></defs>
-    <rect width="24" height="24" rx="6.5" fill="url(#app-ig)" /><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" strokeWidth="1.8" />
-    <circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" strokeWidth="1.8" /><circle cx="16.3" cy="7.7" r="1" fill="#fff" />
-  </svg>
+  // eslint-disable-next-line @next/next/no-img-element -- tiny inline logo, no file to optimise
+  <img className={className} src={IG_SRC} alt="" width={24} height={24} />
 );
 
 export const GmailLogo = ({ className }: { className?: string }) => (
