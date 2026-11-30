@@ -86,7 +86,7 @@ export function Hero({ hero }: { hero: LandingContent["hero"] }) {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const handle = clean(value);
-    if (!HANDLE.test(handle)) { setField("error"); return; }
+    if (!HANDLE.test(handle)) { document.getElementById("hero-handle")?.focus(); setField("error"); return; } // focus first: its onFocus would reset the state
     // the apply sheet opens with the handle carried over; Docky cheers behind it
     setValue(handle);
     setCheer(true);

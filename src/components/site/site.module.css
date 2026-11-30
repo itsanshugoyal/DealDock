@@ -80,8 +80,8 @@
 @media (min-width: 760px) { .stickyApply { display: none; } }
 
 /* ---------------- footer: one warm night band with Docky waving over the wordmark ---------------- */
-.footer { position: relative; overflow: hidden; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); background: var(--night); color: var(--on-night); }
-@media (min-width: 760px) { .footer { padding-bottom: env(safe-area-inset-bottom, 0px); } }
+/* the wordmark sits on the bottom edge */
+.footer { position: relative; overflow: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--night); color: var(--on-night); }
 .footer::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(55% 60% at 88% 100%, rgba(255, 122, 26, 0.22), rgba(255, 122, 26, 0) 70%); }
 .footerInner { position: relative; z-index: 1; max-width: 1240px; margin-inline: auto; padding: clamp(56px, 7vw, 88px) var(--gutter) 0; }
 .footerMain { display: grid; gap: 48px; }
@@ -114,7 +114,7 @@
   .footerCols > div:last-child { grid-column: 1 / -1; }
   .footerCols > div:last-child ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .footerBase { margin-top: 32px; padding-top: 14px; gap: 0 24px; }
-  .footerLogo { margin-top: 12px; font-size: 14vw; }
+  .footerLogo { margin-top: 28px; font-size: 18.4vw; }
 }
 
 /* ---------------- long-form pages ---------------- */

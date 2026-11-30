@@ -53,7 +53,7 @@ export const LANDING_IN: LandingContent = {
       worthLabel: "Possible scam", worth: "Don't pay", window: "Moved to Possible scams",
       checks: [["Asks you to pay ₹999 to join", "bad"], ["Shortened link to an outside site", "bad"], ["Account is a week old", "bad"]],
       quiet: "No reply drafted. You can still open it any time." },
-    { label: "fan", name: "neha.s", ini: "NS", av: "#9A958E", app: "ig", sub: "Instagram · Follows you", row: "27 fan messages",
+    { label: "fan", name: "neha.s", ini: "NS", av: "#77716A", app: "ig", sub: "Instagram · Follows you", row: "27 fan messages",
       when: "Tue 11:58 PM", short: "This week", value: "27", snippet: "where is this kurta from?? 😍",
       text: "omg where is this kurta from?? 😍😍",
       worthLabel: "Fan message", worth: "No reply needed", window: "Moved to Fans",

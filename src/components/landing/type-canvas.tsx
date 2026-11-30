@@ -17,17 +17,47 @@ type Item = LandingContent["catches"][number];
 const CYCLE = 5600;
 const plural = (item: Item) => LABEL_TEXT[item.label] + (item.label === "fan" ? "s and spam" : "s");
 const CHECK = { ok: CheckCircle, miss: CircleDashed, bad: XCircle } as const;
+const smooth = (): ScrollBehavior => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 /**
  * Section 2: a small inbox app on a warm canvas. The list is sorted by value, the conversation shows the message as it
  * arrived, what DealDock read from it, and the drafted reply. The kind chips underneath cycle on their own until picked.
+ * Phones get one conversation per card in a swipe row instead (no list, no auto-advance); the chips follow the swipe.
  */
 export function TypeCanvas({ items }: { items: LandingContent["catches"] }) {
   const [index, setIndex] = useState(0);
   const [auto, setAuto] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const chips = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
-  const it = items[index];
+  const [phone, setPhone] = useState(false);
+
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 820px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // phones: the card mostly in view is the selected kind
+  useEffect(() => {
+    const el = track.current;
+    if (!phone || !el) return;
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) setIndex(Number((e.target as HTMLElement).dataset.i));
+    }, { root: el, threshold: 0.6 });
+    for (const panel of el.children) io.observe(panel);
+    return () => io.disconnect();
+  }, [phone]);
+
+  // phones: keep the selected chip in view in its own scroll row (scrollTo, so the page itself never moves)
+  useEffect(() => {
+    const row = chips.current, chip = row?.children[index] as HTMLElement | undefined;
+    if (!phone || !row || !chip) return;
+    row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: smooth() });
+  }, [phone, index]);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -37,12 +67,16 @@ export function TypeCanvas({ items }: { items: LandingContent["catches"] }) {
   }, []);
 
   useEffect(() => {
-    if (!auto) return;
+    if (!auto || phone) return;
     const t = setTimeout(() => setIndex(i => (i + 1) % items.length), CYCLE);
     return () => clearTimeout(t);
-  }, [auto, index, items.length]);
+  }, [auto, phone, index, items.length]);
 
-  const pick = (i: number) => { touched.current = true; setAuto(false); setIndex(i); };
+  const pick = (i: number) => {
+    touched.current = true; setAuto(false); setIndex(i);
+    const el = track.current, panel = el?.children[i] as HTMLElement | undefined;
+    if (phone && el && panel) el.scrollTo({ left: panel.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft), behavior: smooth() });
+  };
 
   return (
     <div className={s.canvas} ref={root}>
@@ -60,13 +94,15 @@ export function TypeCanvas({ items }: { items: LandingContent["catches"] }) {
           </div>
         </div>
 
-        <div className={s.ibDetail} role="tabpanel" id="triage-panel" aria-labelledby={`chip-${it.label}`} data-label={it.label}>
+        <div className={s.ibDetail} ref={track} {...(phone && { tabIndex: 0, role: "region", "aria-label": "Example conversations, one per kind" })}>
+          {items.map((it, i) => (
+          <div key={it.label} className={s.ibPanel} role="tabpanel" id={`triage-${it.label}`} aria-labelledby={`chip-${it.label}`} data-label={it.label} data-i={i} data-active={i === index || undefined}>
           <div className={s.ibHead}>
             <span className={s.ibAv} style={{ background: it.av }}>{it.ini}</span>
             <span><b>{it.name}{it.verified && <SealCheck size={15} weight="fill" className={s.ibTick} aria-label="Verified" />}</b><small><AppLogo app={it.app} className={s.ibSubApp} />{it.sub}</small></span>
             <span className={s.ibKind}><i />{LABEL_TEXT[it.label]}</span>
           </div>
-          <div className={s.ibBody} key={it.label}>
+          <div className={s.ibBody}>
             <p className={s.ibStamp}>{it.when}</p>
             <div className={s.ibMsg} data-app={it.app}><span className={s.ibAv} style={{ background: it.av }}>{it.ini}</span><p>{it.subject && <b>{it.subject}</b>}{it.text}</p></div>
 
@@ -103,13 +139,15 @@ export function TypeCanvas({ items }: { items: LandingContent["catches"] }) {
                 </div>
               : <p className={s.ibQuiet}>{it.quiet}</p>}
           </div>
+          </div>
+          ))}
         </div>
       </div>
 
-      <div className={s.chipRow} role="tablist" aria-label="Kinds of message">
+      <div className={s.chipRow} ref={chips} role="tablist" aria-label="Kinds of message">
         {items.map((r, i) => (
-          <button key={r.label} id={`chip-${r.label}`} type="button" role="tab" aria-selected={i === index} aria-controls="triage-panel"
-            className={s.typeChip} data-label={r.label} data-run={auto && i === index ? "" : undefined} onClick={() => pick(i)}
+          <button key={r.label} id={`chip-${r.label}`} type="button" role="tab" aria-selected={i === index} aria-controls={`triage-${r.label}`}
+            className={s.typeChip} data-label={r.label} data-run={auto && !phone && i === index ? "" : undefined} onClick={() => pick(i)}
             style={{ "--cycle": `${CYCLE}ms` } as CSSProperties}>
             <i />{plural(r)}
           </button>
