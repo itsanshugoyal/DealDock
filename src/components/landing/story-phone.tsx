@@ -62,9 +62,8 @@ function countUp(els: HTMLElement[]) {
   return () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); els.forEach(el => { el.textContent = el.dataset.count ?? ""; }); };
 }
 
-/** The phone with all four screens stacked (desktop, cross-fading), or just screen `only` (the phone carousel).
- * A screen plays its motion while it is `active`. */
-function Phone({ screens, active, z, only }: { screens: string[]; active: number; z?: number; only?: number }) {
+/** The phone with all its screens stacked, cross-fading. A screen plays its motion while it is `active`. */
+function Phone({ screens, active }: { screens: string[]; active: number }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const pane = root.current?.querySelector<HTMLElement>("[data-on]");
@@ -72,8 +71,8 @@ function Phone({ screens, active, z, only }: { screens: string[]; active: number
     return countUp([...pane.querySelectorAll<HTMLElement>("[data-count]")]);
   }, [active]);
   return (
-    <div ref={root} className={`${s.pd} ${ps.ps}`} style={z ? ({ "--pz": z } as CSSProperties) : undefined} aria-hidden="true">
-      {screens.map((html, i) => (only === undefined || i === only) &&
+    <div ref={root} className={`${s.pd} ${ps.ps}`} aria-hidden="true">
+      {screens.map((html, i) =>
         <div key={i} className={s.pdPane} data-on={i === active || undefined} dangerouslySetInnerHTML={{ __html: html }} />)}
     </div>
   );
@@ -94,18 +93,14 @@ export function StoryPhone({ story }: { story: Story }) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const tell = useRef<HTMLDivElement>(null);
-  const strip = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [slide, setSlide] = useState(0);
   // The story starts when it scrolls into view: the lock screen lights up and Docky wakes to the notification.
   const [seen, setSeen] = useState(false);
   const [awake, setAwake] = useState(false);
-  // the phone carousel's screens play only once the carousel is on screen
-  const [stripSeen, setStripSeen] = useState(false);
 
   const onScroll = useCallback(() => {
     const el = track.current;
-    if (!el || matchMedia("(max-width: 959px)").matches) return;
+    if (!el) return;
     const r = el.getBoundingClientRect();
     const p = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
     const f = p * STEPS.length;
@@ -127,9 +122,7 @@ export function StoryPhone({ story }: { story: Story }) {
     if (!el) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSeen(true); }, { threshold: 0.4 });
     io.observe(el);
-    const mio = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStripSeen(true); }, { threshold: 0.5 });
-    if (strip.current) mio.observe(strip.current);
-    return () => { io.disconnect(); mio.disconnect(); };
+    return () => io.disconnect();
   }, []);
 
   // asleep until DealDock's alert lands on the lock screen (1.5s), then surprised
@@ -174,27 +167,6 @@ export function StoryPhone({ story }: { story: Story }) {
         </div>
       </div>
 
-      <div className={s.mStrip}>
-        <div className={s.mTrack} ref={strip} tabIndex={0} role="region" aria-label="How a day with DealDock goes" onScroll={e => {
-          const el = e.currentTarget, w = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1;
-          setSlide(Math.min(STEPS.length - 1, Math.round(el.scrollLeft / (w + 16))));
-        }}>
-          {STEPS.map((x, i) => (
-            <article key={x.title} className={s.mSlide} aria-label={`${x.when}: ${x.title}`}>
-              <div className={s.mDevice}><Phone screens={screens} active={stripSeen && i === slide ? i : -1} z={0.86} only={i} /></div>
-              <p className={s.tellTime}>{x.when}</p>
-              <h3>{x.title}</h3>
-              <p className={s.mBody}>{x.sub}</p>
-            </article>
-          ))}
-        </div>
-        <div className={s.mDots}>
-          {STEPS.map((x, i) => (
-            <button key={x.title} type="button" aria-label={`Show ${x.title}`} aria-current={i === slide ? "step" : undefined}
-              onClick={() => { const el = strip.current, card = el?.children[i] as HTMLElement | undefined; if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - 16, behavior: "smooth" }); }} />
-          ))}
-        </div>
-      </div>
     </>
   );
 }

@@ -50,7 +50,7 @@
   <div class="stat"><b>0</b><span>pages that scroll sideways</span></div>
   <div class="stat"><b>0</b><span>fields that make iPhone zoom</span></div>
   <div class="stat"><b>1</b><span>axe issues left (decorative text)</span></div>
-  <div class="stat"><b>14.1</b><span>phone screens to scroll the home page (was 15.5)</span></div>
+  <div class="stat"><b>15.6</b><span>phone screens to scroll the home page (was 15.5; the scroll-driven story adds about 1.5)</span></div>
 </div>
 
 <h2>How I checked</h2>
@@ -109,6 +109,35 @@
   <p>The space under the wordmark on phones was 72 px saved for a floating Apply bar, but that bar isn't used on any page. I removed the space and sized the wordmark to fill the width: 72 px at 390 instead of 55. It now sits on the bottom edge with its feet slightly cropped, like the desktop footer.</p>
 </div>
 
+<h2>Second round of your notes</h2>
+<div class="issue">
+  <h3>Section 3 on phones: the story scrolls instead of side-swiping</h3>
+  <p><b>What others do:</b>
+  <ul>
+    <li>The Pudding pins the graphic with <a href="https://pudding.cool/process/scrollytelling-sticky/">CSS sticky</a> and drives the steps with normal scrolling. Phone guides say the pinned graphic must never crowd out the words.</li>
+    <li>Nielsen Norman Group warns against scrolljacking, meaning changing scroll speed or direction, especially on phones. This design doesn't do that.</li>
+  </ul></p>
+  <p><b>What I tried first:</b> step cards scrolling over a pinned phone. They covered the phone exactly when its screen changed, so I dropped it.</p>
+  <p><b>Now:</b> phones get the same pinned story as desktop, stacked.
+  <ul>
+    <li>The phone is pinned at the top, with Docky peeking from its corner and showing that step's mood.</li>
+    <li>The progress bar fills as you scroll, and the step text sits below.</li>
+    <li>About 30% of a screen of scrolling moves one step.</li>
+    <li>Nothing overlaps the phone, and the five-slide carousel and its dots are gone.</li>
+  </ul></p>
+  <p>Trade-off: the section went from 1.8 to 3.4 phone screens.</p>
+</div>
+<div class="issue">
+  <h3>Hero, footer and logos</h3>
+  <ul>
+    <li><b>Hero:</b> the three promises sit right under the button as one small group. Docky peeks over the card's top-right corner from behind it, and the card keeps a fixed slot so nothing jumps.</li>
+    <li><b>Spacing:</b> the gap before section 2 is 30 px shorter. The gap after the story is 66 px, down from about 160.</li>
+    <li><b>Footer on phones:</b> a 2×2 grid (Product and Resources, Company and Legal) under a divider. The glow is now a soft light centred under the wordmark. On desktop the email lines up with the copyright line.</li>
+    <li><b>Instagram logos:</b> they were losing their colours because every copy shared one gradient ID and the first copy was hidden. Each now carries its own colours. The sign-in card's logos sit on white app-icon tiles.</li>
+    <li><b>Section 2 cards on phones:</b> everything sits on one left edge. The message no longer repeats the avatar, Docky's name sits beside his face, and the value and time left share a row.</li>
+  </ul>
+</div>
+
 <h2>Decision for you</h2>
 <div class="issue">
   <h3><span class="tag Q">DECIDE</span>Should the second section auto-advance on phones?</h3>
@@ -135,7 +164,7 @@
 
 <div class="issue">
   <h3><span class="tag P2">P2</span>The home page is still long on phones<span class="h">Aesthetic and minimalist design</span></h3>
-  <p>It takes 14.1 phone screens to reach the end of the page. Most visitors decide within the first few, and the FAQ and pricing are near the bottom.</p>
+  <p>It takes 15.6 phone screens to reach the end of the page. Most visitors decide within the first few, and the FAQ and pricing are near the bottom.</p>
   <div class="fix">Consider folding the "You stay in control" cards into a swipe row on phones, as the second section and "How it works" already are, or trimming one of the long sections. This needs your call on content, so I didn't change it.</div>
 </div>
 
