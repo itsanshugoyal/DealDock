@@ -119,6 +119,9 @@
 .bubble.incoming[data-caught] { opacity: 0; transform: translate(60px, -260px) scale(0.5); }
 @keyframes spotIn { from { opacity: 0; transform: translateX(-30px) scale(0.9); } }
 .msg:not([data-phase="out"], [data-still]) { animation: catchIn 0.6s var(--spring) both; }
+/* the first card arrives as the page loads; transform only (never from opacity 0), so it still paints at once for LCP */
+.msg[data-still][data-phase="hello"] { animation: arrive 0.7s var(--spring) both; }
+@keyframes arrive { from { transform: translateY(22px) scale(0.95); } }
 @keyframes catchInPhone { from { opacity: 0; transform: translate(70px, -50px) scale(0.6); } }
 @keyframes catchIn { from { opacity: 0; transform: translate(-10px, 220px) scale(0.5); } }
 

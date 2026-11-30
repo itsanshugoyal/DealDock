@@ -31,9 +31,9 @@ const STEPS = [
     icon: Receipt, co: ["Every deal, start to paid", "Enquiry, agreement, invoice and payment in one timeline."], y: "53%" },
 ];
 
-// Docky beside the phone, one mood per step: wakes to the alert, reads, writes (typing dots), watches the invoice,
+// Docky beside the phone, one mood per step: wakes to the alert, reads, writes (typing dots), winks at the friendly nudge,
 // celebrates the payment.
-const MOODS: DockyMood[] = ["surprised", "focused", "thinking", "focused", "celebrating"];
+const MOODS: DockyMood[] = ["surprised", "focused", "thinking", "wink", "celebrating"];
 
 const NUM = /\d[\d,]*(?:\.\d+)?/g;
 const num = (s: string) => parseFloat(s.replace(/,/g, ""));
