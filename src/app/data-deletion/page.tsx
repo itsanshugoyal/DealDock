@@ -20,7 +20,8 @@ const SECTIONS: DocSection[] = [
     <p>Email <a href={`mailto:${LEGAL.email}?subject=Delete%20my%20DealDock%20data`}>{LEGAL.email}</a> from your account email, or tell us your Instagram username if you never created an account. We confirm the request within 72 hours and complete it within 30 days. This option also removes your sign-in profile.</p>
   </> },
   { id: "option-3-remove-dealdock-from-instagram-or-google", title: "Option 3: remove DealDock from Instagram or Google", body: <>
-    <p>In Instagram, go to Settings → Website permissions → Apps and websites, find DealDock and remove it. For Gmail, remove DealDock at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>. This stops DealDock receiving new data straight away. To delete data already stored, also use option 1 or 2.</p>
+    <p>In Instagram, go to Settings → Website permissions → Apps and websites, find DealDock and remove it. DealDock disconnects that account straight away. If you also ask Instagram to delete your data, DealDock deletes everything it holds from that Instagram account, usually within a day and always within 30 days, and Instagram gives you a link with a confirmation code to check the status.</p>
+    <p>For Gmail, remove DealDock at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>. This stops DealDock receiving new email straight away. To delete email already stored, or your whole workspace, also use option 1 or 2.</p>
     <p>You can disconnect Instagram or Gmail without deleting your account in Settings; DealDock then deletes its access tokens and stops syncing.</p>
   </> },
   { id: "what-gets-deleted", title: "What gets deleted", body: <>
