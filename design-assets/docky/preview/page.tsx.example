@@ -1,0 +1,33 @@
+// Docky preview route. While you work, copy this file to src/app/docky-preview/page.tsx and open
+// http://localhost:3000/docky-preview. Add any new mood to MOODS. Delete the route before you commit.
+import { Docky, type DockyMood } from "@/components/docky/docky";
+
+const MOODS: DockyMood[] = ["happy", "laughing", "excited", "curious", "thinking", "focused", "love", "surprised", "wink", "sad", "sleepy", "celebrating"];
+
+export const metadata = { robots: { index: false } };
+
+export default function DockyPreview() {
+  const cell = { display: "grid", justifyItems: "center", gap: 6, padding: "18px 8px 12px", borderRadius: 18, background: "#fff", boxShadow: "0 0 0 1px #ece6dc" } as const;
+  const label = { font: "600 14px/1 system-ui", color: "#14202C" } as const;
+  return (
+    <main style={{ padding: 32, background: "#FBF8F2", minHeight: "100vh", fontFamily: "system-ui, sans-serif" }}>
+      <div id="sheet" style={{ display: "grid", gridTemplateColumns: "repeat(7, 170px)", gap: 14, width: "fit-content" }}>
+        {MOODS.map(mood => (
+          <figure key={mood} style={cell}>
+            <Docky mood={mood} look={[0, 0]} className="dk" />
+            <figcaption style={label}>{mood}</figcaption>
+          </figure>
+        ))}
+        <figure style={cell}>
+          <Docky mood="happy" wave look={[0, 0]} className="dk" />
+          <figcaption style={label}>wave</figcaption>
+        </figure>
+        <figure style={cell}>
+          <Docky mood="thinking" look={[-0.8, 0.6]} className="dk" />
+          <figcaption style={label}>look [-0.8, 0.6]</figcaption>
+        </figure>
+      </div>
+      <style>{`.dk { width: 140px; }`}</style>
+    </main>
+  );
+}
