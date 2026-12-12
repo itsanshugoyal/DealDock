@@ -1,0 +1,3 @@
+numpy>=1.26
+Pillow>=10  # with WebP support
+scipy>=1.11

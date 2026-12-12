@@ -1,0 +1,41 @@
+{
+  "method": "Image model with the source PNGs attached as references. The original Docky art in source/ was supplied as finished PNGs and its prompts were not recorded, so these are templates for new art that fits the existing rig. Fill the {{placeholders}}, attach the files listed in 'attach', and save the result at 'file'.",
+  "character": "Docky, DealDock's mascot: a small, chubby 3D character like a glossy soft-vinyl toy. A rounded orange body (#FF7A1A family) under a soft hood whose single rounded tip sweeps up and to one side. A cream, rounded-square face screen with glossy black oval eyes, each with one white highlight, and a small dark mouth with an orange-red tongue. Dark brown over-ear headphones with a glowing orange ring on each side. A white 'D' emblem on the chest, short stubby arms, two round feet. Soft studio lighting from the upper left, gentle ambient occlusion, no outlines.",
+  "rules": [
+    "Transparent background (PNG with alpha). No floor, no drop shadow, no text, no watermark.",
+    "Match the attached Docky references exactly: proportions, colours, materials, lighting and the white D. Do not redesign him.",
+    "Front-facing orthographic-looking view, the same camera as Docky_Front_Pose_HD.png.",
+    "Parts and accessories are laid out as separate pieces with clear transparent space between them, so a script can cut each one out.",
+    "High resolution: at least 2048 px on the long side."
+  ],
+  "assets": [
+    {
+      "id": "expression-reference",
+      "file": "design-assets/docky/source/Docky_Expression_{{mood}}_Ref.png",
+      "attach": ["source/Docky_Front_Pose_HD.png", "source/Docky_Layers_Parts_Transparent.png"],
+      "prompt": "Using the attached Docky references, render Docky in exactly the same front pose, camera, scale and lighting as Docky_Front_Pose_HD.png, but with a {{mood}} expression: {{describe the eyes, brows, mouth and any blush, tears or sparkles}}. Change only the face screen features. Keep the body, hood, headphones, arms, feet and the white D identical. Transparent background, no shadow, no text.",
+      "after": "Use this to agree the look. Then either draw the face in code (vector strokes over docky-body.webp, see README 'How to add or change a mood') or generate the parts with 'expression-parts-sheet'."
+    },
+    {
+      "id": "expression-parts-sheet",
+      "file": "design-assets/docky/source/Docky_Parts_{{set}}.png",
+      "attach": ["source/Docky_Layers_Parts_HD.png", "source/Docky_Front_Pose_HD.png"],
+      "prompt": "A parts sheet in exactly the same style as the attached Docky_Layers_Parts_HD.png: separate, isolated face features for Docky, each floating on its own with clear transparent space around it, laid out in a tidy grid. Draw them at the same scale as the eyes and mouths on the attached sheet, and in the same glossy 3D material and lighting. Include: {{list, e.g. 'one open glossy eye matching the attached eye exactly (for scale), a pair of raised brows, a pair of worried brows, a teardrop, a pair of sparkle eyes, a tongue-out mouth, a gasp mouth'}}. Front view, no face screen behind the features, transparent background, no labels, no text.",
+      "after": "Always include one eye that matches the existing eye exactly: build.py scales a sheet by the eye's height. Then label the blobs (see reference/parts-sheet-map.webp for how), add the ones you want to build.py, rebuild, and draw them with <Part>."
+    },
+    {
+      "id": "accessory-sheet",
+      "file": "design-assets/docky/source/Docky_Accessories_{{set}}.png",
+      "attach": ["source/Docky_Front_Pose_HD.png", "source/Docky_Layers_Parts_HD.png"],
+      "prompt": "A sheet of accessories sized and styled for the attached Docky character, each item isolated with clear transparent space around it, front view, in the same glossy soft-vinyl 3D style and the same upper-left studio lighting. Include: {{list, e.g. 'rounded black sunglasses sized to cover both of Docky's eyes on his face screen', 'a small smartphone he could hold in one hand', 'a gold coin', 'a tiny party hat that sits on the hood tip'}}. Keep DealDock's palette: orange #FF7A1A, cream, dark brown, white, plus one accent colour per item at most. Transparent background, no text, no logos except Docky's own D.",
+      "after": "Cut the items with build.py (same method as the face parts, scaled to match Docky), save them as public/docky/acc-<name>.webp at 2x, and place them in the face, .front or .extra layer (README 'How to add an accessory')."
+    },
+    {
+      "id": "full-body-pose",
+      "file": "design-assets/docky/source/Docky_{{Pose}}_Pose_HD.png",
+      "attach": ["source/Docky_Front_Pose_HD.png", "source/Docky_Wave_Pose_HD.png"],
+      "prompt": "Render Docky from the attached references in a new pose: {{describe the pose, e.g. 'pointing up and to the right with his right arm, the other arm relaxed, a cheerful open smile'}}. Same character, scale, camera height, lighting and materials as Docky_Front_Pose_HD.png. Feet on the same ground line and fully visible, with the whole body in frame and some transparent margin. Transparent background, no floor shadow, no text.",
+      "after": "Add a build.py block that copies the wave block (scale S, feet on FLOOR, centred on the front pose's feet), then add the pose to docky.tsx and docky.module.css the way data-wave works (README 'How to add a pose')."
+    }
+  ]
+}
