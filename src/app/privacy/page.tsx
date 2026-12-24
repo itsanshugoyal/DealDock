@@ -16,6 +16,8 @@ const PROVIDERS = [
   ["Vercel", "Hosting the DealDock app and this website, in Singapore for the app."],
   ["Razorpay", "Processing payments in INR for customers in India."],
   ["Paddle", "Processing payments in USD as merchant of record for customers outside India."],
+  ["Sentry", "Error and performance monitoring for the app and our servers, in the United States. Error reports are stripped of message text, so it never receives your messages."],
+  ["PostHog", "Product analytics in the DealDock app, in the United States: which pages and features are used, with on-screen text and form fields masked. It records page addresses, which can include words you type in the inbox search. It also runs on the sign-in pages and on the approval, shortlist and invoice links you share, but not on rate-card or payment pages. It never receives your messages."],
   ["ElevenLabs", "Only if you turn on voice notes: creating voice replies in your voice and transcribing voice notes."],
 ] as const;
 
@@ -23,7 +25,7 @@ const SECTIONS: DocSection[] = [
   { id: "what-we-collect", title: "What we collect", body: <>
     <ul>
       <li><strong>Account details:</strong> your name, email, sign-in details and the team members you invite.</li>
-      <li><strong>Instagram data, once you connect a professional account:</strong> your account’s username and ID, the direct messages you send and receive, and the senders’ public profile details (name, username, profile picture, follower count, verified status). If you turn on comment leads, also comments on your own posts.</li>
+      <li><strong>Instagram data, once you connect a professional account:</strong> your account’s username, ID and profile (name, bio, website, picture, follower and post counts), your recent posts (captions, links, dates, type, like and comment counts), the direct messages you send and receive, and the senders’ public profile details (name, username, profile picture, follower count, verified status). If you turn on comment leads, also comments on your own posts.</li>
       <li><strong>Gmail data, only if you connect an inbox:</strong> your email address, and the emails and threads in that inbox from the last 30 days onwards. Attachments are opened when you view them and are not stored.</li>
       <li><strong>What you create in DealDock:</strong> labels, value estimates, drafts and edits, the replies you approve, the writing-style rules DealDock learns, deals, deliverables, revenue records, invoices and payment reminders.</li>
       <li><strong>Voice, only if you opt in to voice notes:</strong> the short recordings you make (starting with your spoken consent), the voice created from them, and voice notes you send or receive.</li>
@@ -62,7 +64,7 @@ const SECTIONS: DocSection[] = [
     <p>We may also disclose data if the law or a valid legal request requires it, or as part of a merger or sale of our business, in which case this policy continues to protect it.</p>
   </> },
   { id: "where-data-is-stored", title: "Where data is stored", body: <>
-    <p>DealDock’s database and servers are in Singapore. Some providers above, such as OpenAI, may process data in other countries, including the United States. When data leaves India or your country, we rely on these providers’ contractual commitments and security measures, including standard contractual clauses where GDPR applies.</p>
+    <p>DealDock’s database and servers are in Singapore. Some providers above, such as OpenAI, Sentry and PostHog, may process data in other countries, including the United States. When data leaves India or your country, we rely on these providers’ contractual commitments and security measures, including standard contractual clauses where GDPR applies.</p>
   </> },
   { id: "how-long-we-keep-it", title: "How long we keep it", body: <>
     <ul>
@@ -88,7 +90,7 @@ const SECTIONS: DocSection[] = [
     <p>You can disconnect Instagram or Gmail at any time in Settings. DealDock immediately deletes its access tokens and stops syncing that account. Messages already synced stay in your workspace until you delete them or your account. You can also remove DealDock’s access from Instagram’s or Google’s own settings.</p>
   </> },
   { id: "cookies", title: "Cookies", body: <>
-    <p>The DealDock app uses only the cookies sign-in and security need (set by Clerk) and stores a few preferences, such as theme, in your browser. It has no advertising or analytics cookies. This website uses Vercel Web Analytics and Google Tag Manager to count visits; we do not use advertising pixels or session replay. Paddle may set cookies needed for its checkout.</p>
+    <p>The DealDock app uses the cookies sign-in and security need (set by Clerk), stores a few preferences, such as theme, in your browser, and uses a PostHog cookie and browser storage to measure how the app is used. It has no advertising cookies. This website uses Vercel Web Analytics and Google Tag Manager to count visits; we do not use advertising pixels or session replay. Paddle may set cookies needed for its checkout.</p>
   </> },
   { id: "security", title: "Security", body: <>
     <p>All connections use HTTPS. Instagram and Gmail access tokens are encrypted with AES-256 before they are stored. Each workspace’s data is kept separate, and only you and the team members you invite can see it. No method is perfectly secure; if a breach affects your data, we will tell you and the authorities as the law requires.</p>
