@@ -17,7 +17,7 @@ const PROVIDERS = [
   ["Razorpay", "Processing payments in INR for customers in India."],
   ["Paddle", "Processing payments in USD as merchant of record for customers outside India."],
   ["Sentry", "Error and performance monitoring for the app and our servers, in the United States. Error reports are stripped of message text, so it never receives your messages."],
-  ["PostHog", "Product analytics inside the signed-in app, in the United States: which pages and features are used, with all on-screen text and form inputs masked. It never receives your messages and is not used on rate-card or payment pages."],
+  ["PostHog", "Product analytics in the DealDock app, in the United States: which pages and features are used, with on-screen text and form fields masked. It records page addresses, which can include words you type in the inbox search. It also runs on the sign-in pages and on the approval, shortlist and invoice links you share, but not on rate-card or payment pages. It never receives your messages."],
   ["ElevenLabs", "Only if you turn on voice notes: creating voice replies in your voice and transcribing voice notes."],
 ] as const;
 
@@ -90,7 +90,7 @@ const SECTIONS: DocSection[] = [
     <p>You can disconnect Instagram or Gmail at any time in Settings. DealDock immediately deletes its access tokens and stops syncing that account. Messages already synced stay in your workspace until you delete them or your account. You can also remove DealDock’s access from Instagram’s or Google’s own settings.</p>
   </> },
   { id: "cookies", title: "Cookies", body: <>
-    <p>The DealDock app uses the cookies sign-in and security need (set by Clerk), stores a few preferences, such as theme, in your browser, and uses a PostHog cookie and browser storage to measure how the app is used, with all on-screen text and form inputs masked. It has no advertising cookies. This website uses Vercel Web Analytics and Google Tag Manager to count visits; we do not use advertising pixels or session replay. Paddle may set cookies needed for its checkout.</p>
+    <p>The DealDock app uses the cookies sign-in and security need (set by Clerk), stores a few preferences, such as theme, in your browser, and uses a PostHog cookie and browser storage to measure how the app is used. It has no advertising cookies. This website uses Vercel Web Analytics and Google Tag Manager to count visits; we do not use advertising pixels or session replay. Paddle may set cookies needed for its checkout.</p>
   </> },
   { id: "security", title: "Security", body: <>
     <p>All connections use HTTPS. Instagram and Gmail access tokens are encrypted with AES-256 before they are stored. Each workspace’s data is kept separate, and only you and the team members you invite can see it. No method is perfectly secure; if a breach affects your data, we will tell you and the authorities as the law requires.</p>
