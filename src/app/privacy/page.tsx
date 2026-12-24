@@ -25,7 +25,7 @@ const SECTIONS: DocSection[] = [
   { id: "what-we-collect", title: "What we collect", body: <>
     <ul>
       <li><strong>Account details:</strong> your name, email, sign-in details and the team members you invite.</li>
-      <li><strong>Instagram data, once you connect a professional account:</strong> your account’s username and ID, the direct messages you send and receive, and the senders’ public profile details (name, username, profile picture, follower count, verified status). If you turn on comment leads, also comments on your own posts.</li>
+      <li><strong>Instagram data, once you connect a professional account:</strong> your account’s username, ID and profile (name, bio, website, picture, follower and post counts), your recent posts (captions, links, dates, type, like and comment counts), the direct messages you send and receive, and the senders’ public profile details (name, username, profile picture, follower count, verified status). If you turn on comment leads, also comments on your own posts.</li>
       <li><strong>Gmail data, only if you connect an inbox:</strong> your email address, and the emails and threads in that inbox from the last 30 days onwards. Attachments are opened when you view them and are not stored.</li>
       <li><strong>What you create in DealDock:</strong> labels, value estimates, drafts and edits, the replies you approve, the writing-style rules DealDock learns, deals, deliverables, revenue records, invoices and payment reminders.</li>
       <li><strong>Voice, only if you opt in to voice notes:</strong> the short recordings you make (starting with your spoken consent), the voice created from them, and voice notes you send or receive.</li>
