@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Docky, the mascot
+
+For any change to Docky (moods, expressions, accessories, poses, his images, new Docky art, or using him in another app), use the project skill `.claude/skills/docky/` and read `design-assets/docky/README.md`. Never redraw his body in code; new art goes through `design-assets/docky/build.py`.
+
 ## Blog, SEO and AI-search work
 
 For any blog post, free tool, SEO, ranking or AI-citation (ChatGPT, Perplexity, AI Overviews) task, use the project skills in `.claude/skills/` instead of improvising:
