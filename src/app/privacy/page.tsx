@@ -7,8 +7,7 @@ import { LEGAL } from "@/lib/legal";
 export const metadata: Metadata = marketingPageMetadata("/privacy", "Privacy Policy | DealDock", "What DealDock collects from your Instagram, Gmail and account, why, who processes it, where it is stored, and how to delete it.");
 
 const PROVIDERS = [
-  ["OpenAI", "Sorting messages, estimating value and drafting replies (our main AI provider)."],
-  ["Groq", "The same AI tasks, only when OpenAI is unavailable."],
+  ["OpenAI", "Sorting messages, estimating value and drafting replies (our AI provider)."],
   ["Meta (Instagram)", "Receiving your Instagram messages and sending the replies you approve."],
   ["Google (Gmail)", "Reading and sending email for a Gmail inbox you connect."],
   ["Clerk", "Sign-in, account security and team invitations."],
@@ -43,7 +42,7 @@ const SECTIONS: DocSection[] = [
     <p>We do not sell personal data, use it for advertising, or share it with data brokers. We process it on the basis of your consent when you connect an account, our contract with you, and our legal obligations. You can withdraw consent at any time by disconnecting an account or deleting your data, as described below.</p>
   </> },
   { id: "ai-processing", title: "AI processing", body: <>
-    <p>To sort a message or draft a reply, DealDock sends the relevant message text and context to our AI provider, OpenAI (or Groq if OpenAI is unavailable). This is done only to produce labels, estimates and drafts for your own workspace. We do not use your messages to train AI models, and we use these providers’ business APIs, whose terms do not allow them to train their models on what we send. Drafts are suggestions: nothing is sent until a person reviews and approves it.</p>
+    <p>To sort a message or draft a reply, DealDock sends the relevant message text and context to our AI provider, OpenAI. This is done only to produce labels, estimates and drafts for your own workspace. We do not use your messages to train AI models, and we use OpenAI’s business API, whose terms do not allow it to train its models on what we send. Drafts are suggestions: nothing is sent until a person reviews and approves it.</p>
   </> },
   { id: "google-user-data", title: "Google user data", body: <>
     <p>DealDock’s use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
